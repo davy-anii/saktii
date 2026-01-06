@@ -1,0 +1,75 @@
+{
+  "expo": {
+    "name": "SHAKTI Safety",
+    "slug": "shakti-safety-app",
+    "scheme": "shakti",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.svg",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.svg",
+      "resizeMode": "contain",
+      "backgroundColor": "#8B5CF6"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.shakti.safetyapp",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "location",
+          "fetch",
+          "remote-notification"
+        ],
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "SHAKTI needs your location to track and share with emergency contacts during emergencies.",
+        "NSLocationWhenInUseUsageDescription": "SHAKTI needs your location to show on the map and share during emergencies.",
+        "NSCameraUsageDescription": "SHAKTI needs camera access to update your profile photo.",
+        "NSPhotoLibraryUsageDescription": "SHAKTI needs photo library access to update your profile photo."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.svg",
+        "backgroundColor": "#8B5CF6"
+      },
+      "package": "com.shakti.safetyapp",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "VIBRATE",
+        "FOREGROUND_SERVICE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.svg"
+    },
+    "plugins": [
+      "@react-native-firebase/app",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow SHAKTI to access your location to provide emergency assistance and track your safety.",
+          "locationAlwaysPermission": "Allow SHAKTI to access your location even when the app is closed for continuous safety monitoring.",
+          "locationWhenInUsePermission": "Allow SHAKTI to access your location to provide emergency assistance.",
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ],
+      "expo-asset"
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "your-project-id"
+      }
+    }
+  }
+}
